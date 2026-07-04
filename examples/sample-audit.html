@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude context audit</title>
+<style>
+  body{margin:0;background:#0f172a;color:#e2e8f0;font-family:-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;}
+  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px;}
+  h1{font-size:1.6rem;margin:0 0 2px;}
+  h2{font-size:1.15rem;border-bottom:1px solid #334155;padding-bottom:.3em;margin:1.8em 0 .6em;color:#fff;}
+  .sub{color:#94a3b8;font-size:.9rem;}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem;}
+  td{padding:6px 10px;border-bottom:1px solid #334155;vertical-align:middle;}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;color:#e2e8f0;white-space:nowrap;}
+  td.kind{color:#94a3b8;font-size:.82rem;}
+  .barcell{width:44%;}
+  .bar{display:inline-block;width:calc(100% - 44px);height:12px;background:#243349;border-radius:6px;overflow:hidden;vertical-align:middle;}
+  .fill{height:100%;background:#38bdf8;}
+  .pct{margin-left:8px;color:#94a3b8;font-size:.8rem;}
+  .dup{background:#1e293b;border:1px solid #334155;border-left:3px solid #f59e0b;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.9rem;}
+  .dup .tag{display:inline-block;background:rgba(245,158,11,.15);color:#f59e0b;border-radius:12px;padding:1px 8px;font-size:.72rem;font-weight:700;margin-right:6px;}
+  .dup .where{color:#94a3b8;font-size:.78rem;margin-top:2px;}
+  .trim{background:#1e293b;border:1px solid #334155;border-left:3px solid #22c55e;border-radius:8px;padding:8px 12px;margin:8px 0;}
+  .trim .tl{font-weight:600;color:#fff;font-size:.92rem;}
+  .trim .tr{color:#cbd5e1;font-size:.85rem;}
+  .trim .ts{color:#38bdf8;font-size:.82rem;margin-top:2px;}
+  ul.missing li{color:#ef4444;}
+  code{background:#243349;padding:1px 6px;border-radius:5px;font-size:.85em;color:#cbd5e1;}
+</style></head><body><div class="wrap">
+<h1>Claude context audit</h1>
+<p class="sub">root <code>fixtures/claude_home\CLAUDE.md</code></p>
+<p class="sub">estimated total: <strong>333</strong> tokens (chars/4 heuristic)</p>
+<h2>Weight by file</h2>
+<table><tr><td class='num'>160</td><td class='barcell'><div class='bar'><div class='fill' style='width:48.0%'></div></div><span class='pct'>48%</span></td><td>doctrine-a.md</td><td class='kind'>import</td></tr><tr><td class='num'>53</td><td class='barcell'><div class='bar'><div class='fill' style='width:15.9%'></div></div><span class='pct'>16%</span></td><td>CLAUDE.md</td><td class='kind'>root</td></tr><tr><td class='num'>42</td><td class='barcell'><div class='bar'><div class='fill' style='width:12.6%'></div></div><span class='pct'>13%</span></td><td>doctrine-b.md</td><td class='kind'>import</td></tr><tr><td class='num'>42</td><td class='barcell'><div class='bar'><div class='fill' style='width:12.6%'></div></div><span class='pct'>13%</span></td><td>summarizer/SKILL.md</td><td class='kind'>skill</td></tr><tr><td class='num'>36</td><td class='barcell'><div class='bar'><div class='fill' style='width:10.8%'></div></div><span class='pct'>11%</span></td><td>greeter/SKILL.md</td><td class='kind'>skill</td></tr></table>
+<h2>Missing imports</h2><ul class='missing'><li><code>missing-file.md</code></li></ul>
+<h2>Duplicate directives</h2>
+<div class='dup'><span class='tag'>exact &times;2</span> Always write tests before shipping any change to production code.<div class='where'>in: CLAUDE.md, doctrine-a.md</div></div><div class='dup'><span class='tag'>exact &times;2</span> Prefer small, focused commits over large sweeping ones whenever possible.<div class='where'>in: CLAUDE.md, doctrine-b.md</div></div>
+<h2>Trim list</h2>
+<div class='trim'><div class='tl'>doctrine-a.md</div><div class='tr'>160 est. tokens, 48% of the whole budget</div><div class='ts'>suggestion: route to a satellite file loaded on demand</div></div><div class='trim'><div class='tl'>CLAUDE.md</div><div class='tr'>53 est. tokens, 16% of the budget</div><div class='ts'>suggestion: keep, but review for trim</div></div><div class='trim'><div class='tl'>doctrine-b.md</div><div class='tr'>42 est. tokens, 13% of the budget</div><div class='ts'>suggestion: keep, but review for trim</div></div><div class='trim'><div class='tl'>summarizer/SKILL.md</div><div class='tr'>42 est. tokens, 13% of the budget</div><div class='ts'>suggestion: keep, but review for trim</div></div><div class='trim'><div class='tl'>greeter/SKILL.md</div><div class='tr'>36 est. tokens, 11% of the budget</div><div class='ts'>suggestion: keep, but review for trim</div></div><div class='trim'><div class='tl'>Always write tests before shipping any change to production code.</div><div class='tr'>duplicate directive across 2 places (CLAUDE.md, doctrine-a.md)</div><div class='ts'>suggestion: cut the copies, keep one source of truth</div></div><div class='trim'><div class='tl'>Prefer small, focused commits over large sweeping ones whenever possib...</div><div class='tr'>duplicate directive across 2 places (CLAUDE.md, doctrine-b.md)</div><div class='ts'>suggestion: cut the copies, keep one source of truth</div></div>
+<p class="sub" style="margin-top:28px">Generated by claude-context-audit. Estimates only, report-only, nothing was edited.</p>
+</div></body></html>
